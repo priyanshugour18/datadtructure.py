@@ -224,7 +224,7 @@
 # else:
 #     print("not a palindromic list")
 
-# a = [10,24,12,10,12,24,10]
+# a = [10,24,12,10,12,24,10]          ***
 # v = len(a)-1
 # for i in range(0,len(a)//2):
 #    if a[i] == a[v]:
@@ -256,15 +256,309 @@
 #     count += 1
 # print("length is", count)
 
-a = [10,24,12,10,12,24,10]
-v = len(a)-1
 
-for i in range(0,len(a)//2):
-    if a[i] == a[v]:
-        v = v -1
+         ## find the frequency of each elements in a LIST
+# arr = [1,2,3,4,1,2,1]
+# freq = {}
+#                                        # using dictionary
+# for i in arr:
+#     if i in freq:
+#         freq[i] += 1
+#     else:
+#         freq[i] = 1
+# print(freq)
 
-    else:
-        print("not a palindrome number")
+       # or
+# a = [10,20,30,20,12,10]
+# for i in a:
+#     count = 0            # using two loops
+#     for j in a:
+#         if i == j:
+#             count += 1
+#     print(i, ":", count)
 
-else:
-    print("palindrome number")
+#               ## hard level
+      ## rotate a list to the left by one position
+
+# a = [10,20,30,40,50]
+
+# temp = a[0]
+# for i in range(len(a)-1):
+#     a[i] = a[i+1]
+
+# a[-1] = temp
+
+# print(a)
+
+      ## Rotate a list to the right by K position input[10,20,30,40,50]
+          ## means last two elements move to the front output: [ 40,50,10,20,30]
+# a = [10,20,30,40,50]
+# k = 2                        ## increase the value of k if you want to move more elments
+# for  i in range(k):
+#     temp = a[-1]
+
+#     for j in range(len(a)-1,0,-1):
+#         a[j] = a[j-1]
+
+#     a[0] = temp
+# print(a)
+
+     ## find all pair whose sum equals a given number   ***
+# a = [7,5,12,3,23,15,8]
+
+# target = int(input("enter target: "))
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         if a[i] + a[j] == target:
+#             print(a[i],a[j])    
+#             print("pair of",target, "is =",a[i],"&",a[j],)
+            
+             
+         ## palindrome number     ***
+# a = [10,20,30,20,10]
+# v = len(a)-1
+
+# for i in range(len(a)//2):
+#     if a[i] == a[v]:
+#         v = v -1
+#     else:
+#         print("not a palindrome number")
+
+# else:
+#     print("palindrome number")
+
+ 
+      ## find the third largest element in the list   ****
+# a = [10,20,35,25,45,12]
+# largest = -1
+# second = -1
+# third = -1
+
+# for i in a:
+#     if i > largest:
+#         third = second
+#         second = largest
+#         largest = i
+#     elif i > second and i < largest:
+#         third = second 
+#         second = i
+
+#     elif i > third and i < second:
+#         third = i
+
+# print("the third latgest element is ", third)
+
+
+        ## MErge two sorted lists into one soted list without sort()    ********
+# a = [2,4,6,8]                                                          ******
+# b = [1,3,5,7]
+
+# c = []
+# i = 0
+# j = 0
+
+# while i < len(a) and j < len(b):
+#     if a[i] < b[j]:
+#         c.append(a[i])
+#         i += 1
+#     else:
+#         c.append(b[j])
+#         j += 1
+
+# while i < len(a):
+#     c.append(a[i])
+#     i += 1
+
+# while j < len(b):
+#     c.append(b[j])
+#     j += 1
+
+# print(c)
+
+           ## merging of two list     ****
+# a = [1,3,5,7]
+# b = [2,4,6,8]
+
+# c = []
+
+# for i in range(len(a)):
+#     c.append(a[i])
+
+# for j in range(len(b)):
+#     c.append(b[j])
+
+# print(c)
+
+     #or
+# a = [1,3,5,7]
+# b = [2,4,6,8]
+
+# c = []
+
+# for i in a:
+#     c.append(i)
+
+# for j in b:
+#     c.append(j)
+
+# print(c)
+
+
+         ## Mean(average) of a list    *****
+# a = [10,20,30,40]
+# n = len(a)
+# sum = 0
+
+# for i in a:
+#     sum += i
+# print("mean is", sum/n)
+
+             ##########    MOST IMP QUESTOINS
+
+         ## higest multipliaction of a two number in a list   ****
+# a = [2,4,5,6,3,9]
+# product = 0
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         if a[i] * a[j] > product:
+#             product = a[i] * a[j]
+
+# print("highest product is", product)        
+
+
+         ## higest sum of a two number in a    *****
+# a = [2,3,4,5,6,9]
+
+# sum = 0
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         if a[i] + a[j] > sum:
+#             sum = a[i] + a[j]
+# print("highest product is ", sum)
+
+         ##  find missing number in a list
+# a = [1,2,3,5,6]
+# for i in range(1,len(a)+2):
+#     if i not in a:
+#         print("missing number is:", i)
+#         break
+  
+       # or
+# a = [1,2,3,5,6]
+
+# n = len(a)+1
+# total = n * (n + 1) //2
+
+# s = 0
+# for i in a:
+#     s += i
+
+# missing = total - s
+
+# print(missing)
+
+
+         ## find the first pair of elements in a list    ***
+# a = [10,30,40,59,10,40]
+
+# for i in range(len(a)):
+#     for j in range(i+1, len(a)):
+#         if a[i] == a[j]:
+#             print(a[i])
+#             break
+#     else:
+#         continue
+#     break
+
+
+          ## move all zero's to the end of the list  ***
+# a = [0,1,0,3,12,0,5]
+# result = []
+# count = 0
+# for i in a:
+#     if i == 0:
+#         count += 1
+#     else:
+#         result.append(i)
+
+# for i in range(count):
+#     result.append(0)
+
+# print(result)
+
+
+          ## in sorted manner zeros to the end
+# a = [0,1,0,3,12,0,5]
+# result = []
+# count = 0
+# for i in a:
+#     if i == 0:
+#         count += 1
+#     else:
+#         result.append(i)
+
+# for i in range(len(result)):
+#     for j in range(i+1,len(result)):
+#         if result[i] > result[j]:
+#             result[i],result[j] = result[j],result[i]
+
+# for i in range(count):
+#     result.append(0)
+
+# print(result)
+
+
+       ## find the first non repetitive element in the list
+#a = [4,5,1,2,1,4,5,3]
+
+# for i in a:
+#     count = 0
+
+#     for j in a:
+#         if i == j:
+#             count += 1
+
+#     if count == 1:
+#          print(i)
+#          break
+
+           
+         ## rev a list without slice and rev()
+# a = [10,20,30,40,50]
+
+# rev = []
+
+# for i in range(len(a)-1,-1,-1):
+#     rev.append(a[i])
+
+# print(rev)
+
+
+     ##Q  find all pair whose sum equals a given number in list  *** already solved  306-316
+
+            
+        ## find the intersection of two lists without using slicing
+# a = [2,4,6,8,10]
+# b = [2,3,4,5,10]
+
+# c = []
+
+# for i in a:
+#     if i in b and i not in c:
+#         c.append(i)
+
+# print(c)
+
+a = [10,20,30,10,20,50]
+
+b = [10,30,70,80,50]
+c = []
+
+for i in a:
+    if i in b and i not in c:
+        c.append(i)
+
+print(c)
