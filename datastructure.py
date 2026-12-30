@@ -167,7 +167,7 @@
 # print("positive list is",c)
         
 
-## find the common elements in the list
+# find the common elements in the list
 # a = [10,39,47,10,23,12,23]
 # b = [10,27,35,35,60,12,35]
 
@@ -552,13 +552,350 @@
 
 # print(c)
 
-a = [10,20,30,10,20,50]
 
-b = [10,30,70,80,50]
+         ## sort a list then find the diff btw smaller and larger element  ***
+# a = [10,20,30,10,20,50]
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         if a[i] > a[j]:
+#             a[i],a[j] = a[j],a[i]
+
+# sub = a[-1] - a[0]
+# print(a)
+# print(f"diffe btw smaller and larger element is {sub}")
+
+
+        ## find the maximum difference between two elements where the       ***
+        ## **larger element comes after the smaller one**                    *
+# a = [7,1,5,3,6,4]
+# max_diff = a[-1] - a[0]
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         diff = a[j] - a[i]
+
+#         if diff > max_diff:
+#             max_diff = diff
+
+# print("maximum diffference: ",max_diff)
+
+
+       ### max diff btw smaller and larger value without sorting
+# a = [7,1,5,3,6,4]
+
+# max_diff = a[-1] - a[0]
+
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         diff = a[i] - a[j]
+
+#         if diff > max_diff:
+#             max_diff = diff
+
+# print("maximum differnce is ", max_diff)
+
+         ### Find the longest consecutive sequence of numbers in a list
+# a = [100,4,200,1,3,2,5]
+
+# longest = 0
+
+# for i in range(len(a)):
+#     count = 0
+#     n = a[i]
+
+#     while n in a:
+#         count += 1
+#         n += 1
+
+#     if count > longest:
+#         longest = count
+
+# print("longest consecutive sequence:",longest)
+
+
+       ## find the element that appears more than n/2 times in a list (majority element)
+# a = [2,2,1,2,3,4,2]
+                                # to avoid len(a), use instead-> n = len(a)
+# for i in range(len(a)):
+#     count = 0
+
+#     for j in range(len(a)):
+#         if a[i] == a[j]:
+#             count += 1
+
+# if count > len(a)//2:
+#     print("majority element:",a[i])
+# else:
+#     print("not majority elements")
+
+
+        ## merge two list sort and merge it
+# a = [2,5,9,12]
+# b = [1,3,6,10,15]
+
+# i  = 0
+# j =  0
+# c = []
+
+# while i < len(a) and j < len(b):
+
+#     if a[i] < b[j]:
+#         c.append(a[i])
+#         i += 1
+#     else:
+#         c.append(b[j])
+#         j += 1
+
+# while i < len(a):
+#     c.append(a[i])
+#     i += 1
+
+# while j < len(b):
+#     c.append(b[j])
+#     j += 1
+
+# print(c)
+
+      ## add largest element at the last
+# a = [23,13,45,12,78,15]
+
+# for j in range(len(a)-1):
+#      for i in range(len(a)-1):
+#         if a[i] > a[i+1]:
+#            a[i],a[i+1] = a[i+1],a[i]
+# print(a)
+
+       ## largest element in a list and index
+# a= [10,20,34,12]
+# max = a[0]
+# index = 0
+
+# for i in range(1,len(a)):
+#     if a[i] > max:
+#         index = i
+#         max = a[i]
+
+# print(max,index)
+
+           ## sort a list
+# a = [12,67,13,82,34,67,12]
+
+# for i in range(len(a)):               
+#     for j in range(i+1,len(a)):       
+#         if a[i] > a[j]:
+#             a[i],a[j] = a[j],a[i]
+
+# print("sorted list is:", a)
+        
+        #else
+# for k in range(len(a)-1):      
+#         for i in range(len(a)-1):
+#           for j in range(i+1,len(a)):
+#             if a[i] > a[j]:
+#                    a[i],a[j] = a[j],a[i]
+
+# print("sorted list is",a)
+
+
+"""## SORT A LIST"""
+# a = [1,20,340,70,12]
+# for j in range(len(a)-1):
+#      for i in range(len(a)-1-j):
+#         if a[i] > a[i+1]:
+#            a[i],a[i+1] = a[i+1],a[i]
+# print(a)
+
+
+
+"""    ##LINEAR SEARCH     """
+# a = [12,45,67,23,89,34,78,0]
+
+# target = int(input("enter number: "))
+
+# for i in a:
+#     if i == target:
+#         print("target achieve",i)
+#         break
+
+# else:
+#    print("not found")
+
+"""  Binary search """
+# whenever you want to (Binary) search a list, it must be sorted 
+
+# a = [10,20,30,40,50,60,70,80,90]
+# target = int(input("enter number: "))
+# start = 0
+# stop = len(a)-1
+
+# while start <= stop:
+#     mid = (start + stop)//2
+#     if a[mid] == target :
+#         print("element found")
+#         break
+    
+#     elif target > a[mid]:
+#         start = mid + 1
+
+#     elif target < a[mid]:
+#         stop = mid - 1
+# else:
+#     print("element is not in the list")
+
+            ## def  
+# def searching(a,target):
+#         start = 0
+#         stop = len(a)-1
+
+#         while start <= stop:
+#            mid = (start + stop)//2
+#            if a[mid] == target :
+#               print("element found")
+#               break
+
+#            elif target > a[mid]:
+#                 start = mid + 1
+
+#            elif target < a[mid]:
+#                 stop = mid - 1
+#         else:
+#            print("element is not in the list")
+
+# a = [10,20,30,40,50,60,70,80,90]
+# target = int(input("enter number: "))
+
+# searching(a,target)
+
+
+#       ### binary search with sort 
+# a = [10,30,50,40,90,60,80,70,20]
+# for i in range(len(a)):
+#     for j in range(i+1,len(a)):
+#         if a[i] > a[j]:
+#             a[i],a[j] = a[j],a[i]
+#             # or
+# # for j in range(len(a)-1):
+# #      for i in range(len(a)-1-j):
+# #         if a[i] > a[i+1]:
+# #            a[i],a[i+1] = a[i+1],a[i]
+
+
+# target = int(input("enter number: "))
+# start = 0
+# stop = len(a)-1
+
+# while start <= stop:
+#     mid = (start + stop)//2
+
+#     if target == a[mid]:
+#         print("element found")
+#         break
+
+#     elif target > a[mid]:
+#         start = mid + 1
+
+#     elif target < a[mid]:
+#         stop = mid - 1
+
+# else:
+#     print("element not found")
+
+"""   ## to find the last occorence of element in a sorted list using binary search """
+# a = [1,2,2,2,5,7,8]
+# target = 2
+# start = 0
+# stop = len(a)-1
+
+# while start <= stop:
+#     mid = (start + stop)//2
+
+#     if a[mid] == target:
+#         ans = mid
+#         start = mid + 1
+
+#     elif a[mid] < target:
+#         start = mid + 1
+
+#     else:
+#         stop = mid - 1
+
+# print("last occurence is",ans)
+
+
+            ## first occurence of a element in a list 
+# a = [10,20,30,40,40,50,60,70,80,90]
+# target = int(input("enter numebr: "))
+# start = 0
+# stop = len(a)-1
+
+# while start <= stop:
+#     mid = (start + stop)//2
+
+#     if a[mid] == target:
+#         ans = mid
+#         stop = mid  -1
+
+#     elif a[mid] < target:
+#         start = mid + 1
+
+#     else:
+#         stop = mid -1
+
+# print("first occurence",ans)
+
+
+          ## move the element by k position
+# a = [1,2,3,4,5]
+
+# k = int(input("entyer numebr: "))
+# for i in range(k):
+#     temp = a[-1]
+
+#     for j in range(len(a)-1,-1,-1):
+#         a[j] = a[j-1]
+
+#     a[0] = temp
+# print(a)
+       #or
+# a = [1,2,3,4,5]
+# k = 2
+
+# for i in range(k):
+#     last = a.pop()
+#     a.insert(0,last)
+# print(a)
+
+
+# a = [2,96,69,77,145,20]
+
+# largest = a[0]
+# second = 0
+
+# for i in range(len(a)):
+#     if a[i] > largest:
+#         second = largest
+#         largest = a[i]
+
+# print(second)
+
+           #
+# Merge two sorted list without using sort
+
+a = [1,4,7,10]
+b = [2,3,8,9]
+
 c = []
 
 for i in a:
-    if i in b and i not in c:
-        c.append(i)
+    c.append(i)
+
+for j in b:
+    c.append(j)
+
+for k in range(len(c)):
+    for l in range(k+1,len(c)):
+        if c[k] > c[l]:
+            c[k],c[l] = c[l],c[k]
 
 print(c)
